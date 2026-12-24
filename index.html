@@ -4,323 +4,465 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Portfolio</title>
+    <meta
+      name="description"
+      content="Perumal Chandran — Frontend Developer portfolio styled as a classic comic book issue."
+    />
+    <title>Perumal Chandran | Comic Portfolio</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='32,2 40,20 60,16 47,32 60,48 40,44 32,62 24,44 4,48 17,32 4,16 24,20' fill='%23FFD400' stroke='%23111111' stroke-width='4' stroke-linejoin='round'/%3E%3Ctext x='32' y='42' font-family='Impact,sans-serif' font-size='30' text-anchor='middle' fill='%23111111'%3EP%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:ital,wght@0,400;0,700;1,700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="mediaqueries.css" />
   </head>
   <body>
-    <nav id="desktop-nav">
-      <div class="logo">Perumal Chandran</div>
-      <div>
+    <div id="reading-progress" aria-hidden="true"></div>
+
+    <header class="comic-header">
+      <nav id="desktop-nav" aria-label="Primary navigation">
+        <a href="#profile" class="logo-badge" aria-label="Perumal Chandran Home">
+          <span class="issue-stamp">ISSUE #01</span>
+          <span class="logo">Perumal Chandran</span>
+        </a>
         <ul class="nav-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#experience">Skills</a></li>
-         <!-- <li><a href="#projects">Projects</a></li> -->
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#about" class="nav-tab">About</a></li>
+          <li><a href="#experience" class="nav-tab">Skills</a></li>
+          <!-- <li><a href="#projects" class="nav-tab">Projects</a></li> -->
+          <li><a href="#contact" class="nav-tab nav-tab-cta">Contact</a></li>
         </ul>
-      </div>
-    </nav>
-    <nav id="hamburger-nav">
-      <div class="logo">Perumal Chandran</div>
-      <div class="hamburger-menu">
-        <div class="hamburger-icon" onclick="toggleMenu()">
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
-        <div class="menu-links">
-          <li><a href="#about" onclick="toggleMenu()">About</a></li>
-          <li><a href="#experience" onclick="toggleMenu()">Skills</a></li>
-         <!-- <li><a href="#projects" onclick="toggleMenu()">Projects</a></li> -->
-          <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
-        </div>
-      </div>
-    </nav>
-    <section id="profile">
-      <div class="section__pic-container">
-        <img src="./assets/profile-pic.png" alt="PERUMAL" />
-      </div>
-      <div class="section__text">
-        <p class="section__text__p1">Hello, I'm</p>
-        <h1 class="title">Perumal</h1>
-        <p class="section__text__p2">Frontend Developer</p>
-        <div class="btn-container">
+      </nav>
+
+      <nav id="hamburger-nav" aria-label="Mobile navigation">
+        <a href="#profile" class="logo-badge" aria-label="Perumal Chandran Home">
+          <span class="issue-stamp">ISSUE #01</span>
+          <span class="logo">Perumal Chandran</span>
+        </a>
+        <div class="hamburger-menu">
           <button
-            class="btn btn-color-2"
-            onclick="window.open('./assets/RESUME.pdf')"
+            type="button"
+            class="hamburger-icon"
+            onclick="toggleMenu()"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu-links"
           >
-            Download CV
+            <span></span>
+            <span></span>
+            <span></span>
           </button>
-          <button class="btn btn-color-1" onclick="location.href='./#contact'">
-            Contact Info
-          </button>
-        </div>
-        <div id="socials-container">
-          <img
-            src="./assets/insta.gif"
-            alt="My LinkedIn profile"
-            class="icon"
-            onclick="location.href='https://www.instagram.com/_itz.me_gobi?igsh=NGVmYXl4MXpnaGlo'"
-          />
-          <img
-            src="./assets/github.png"
-            alt="My Github profile"
-            class="icon"
-            onclick="location.href='https://github.com/darkshadowhunter'"
-          />
-        </div>
-      </div>
-    </section>
-    <section id="about">
-      <p class="section__text__p1">Get To Know More</p>
-      <h1 class="title">About Me</h1>
-      <div class="section-container">
-        <div class="section__pic-container">
-          <img
-            src="./assets/about-pic.png"
-            alt="Profile picture"
-            class="about-pic"
-          />
-        </div>
-        <div class="about-details-container">
-          <div class="about-containers">
-            <div class="details-container">
-              <img
-                src="./assets/experience.png"
-                alt="Experience icon"
-                class="icon"
-              />
-              <h3>Experience</h3>
-              <p>Fresher <br />Frontend Development</p>
-            </div>
-            <div class="details-container">
-              <img
-                src="./assets/education.png"
-                alt="Education icon"
-                class="icon"
-              />
-              <h3>Education</h3>
-              <p>BCA<br /></p>
-            </div>
-          </div>
-          <div class="text-container">
-            <p>
-              Motivated and dedicated it graduate with a solid academic background and a passion for technology Possessing strong problem-solving skills and a keen eye for detail, I am eager to embark on my professional journey in the IT industry. I am committed to contributing effectively to projects while continuously learning and adapting to new technologies. A proactive team player with excellent communication skills, I am ready to leverage my knowledge and enthusiasm to make valuable contributions to the success of any IT team or organization.
-            </p>
-          </div>
-        </div>
-      </div>
-      <a href="#experience" onclick="toggleMenu()"><img
-        src="assets/arrow.png"
-        alt="Arrow icon"
-        class="icon arrow"
-         
-      /></a>
-    </section>  
-    <section id="experience">
-      <p class="section__text__p1">Explore My</p>
-      <h1 class="title">skills</h1>
-      <div class="experience-details-container">
-        <div class="about-containers">
-          <div class="details-container">
-            <h2 class="experience-sub-title">Frontend Development</h2>
-            <div class="article-container">
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>HTML</h3>
-                  <p>Experienced</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>CSS</h3>
-                  <p>Experienced</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>JavaScript</h3>
-                  <p>Basic</p>
-                </div>
-              </article>
-            </div>
-          </div>
-          <div class="details-container">
-            <h2 class="experience-sub-title">Backend Development</h2>
-            <div class="article-container">
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Python</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Git</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
-            </div>
-          </div>
-        </div>
-      </div>
-  </section> 
-  <!--    <img
-        src="./assets/arrow.png"
-        alt="Arrow icon"
-        class="icon arrow"
-        onclick="location.href='./#projects'"
-      />
-    
-   
-    <section id="projects">
-      <p class="section__text__p1">Browse My Recent</p>
-      <h1 class="title">Projects</h1>
-      <div class="experience-details-container">
-        <div class="about-containers">
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/project-1.png"
-                alt="Project 1"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Project One</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/'"
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/'"
-              >
-                Live Demo
-              </button>
-            </div>
-          </div>
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/project-2.png"
-                alt="Project 2"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Project Two</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/'"
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/'"
-              >
-                Live Demo
-              </button>
-            </div>
-          </div>
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/project-3.png"
-                alt="Project 3"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Project Three</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/'"
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/'"
-              >
-                Live Demo
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-   
-      <img
-        src="./assets/arrow.png"
-        alt="Arrow icon"
-        class="icon arrow"
-        onclick="location.href='./#contact'"
-      />
-    </section>
- --> 
-    <section id="contact">
-      <p class="section__text__p1">Get in Touch</p>
-      <h1 class="title">Contact Me</h1>
-      <div class="contact-info-upper-container">
-        <div class="contact-info-container">
-          <img
-            src="./assets/email.png"
-            alt="Email icon"
-            class="icon contact-icon email-icon"
-          />
-          <p><a href="mailto:gobichandran055@gmail.com">gobichandran055@gmail.com</a></p>
-        </div>
-        <div class="contact-info-container">
-          <img
-            src="./assets/insta.gif"
-            alt="LinkedIn icon"
-            class="icon contact-icon"
-          />
-          <p><a href="https://www.instagram.com/_itz.me_gobi?igsh=NGVmYXl4MXpnaGlo">Instagram</a></p>
-        </div>
-      </div>
-    </section>
-    <footer>
-      <nav>
-        <div class="nav-links-container">
-          <ul class="nav-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#experience">Skills</a></li>
-           <!-- <li><a href="#projects">Projects</a></li> -->
-            <li><a href="#contact">Contact</a></li>
+          <ul id="mobile-menu-links" class="menu-links">
+            <li><a href="#about" onclick="toggleMenu()">About</a></li>
+            <li><a href="#experience" onclick="toggleMenu()">Skills</a></li>
+            <!-- <li><a href="#projects" onclick="toggleMenu()">Projects</a></li> -->
+            <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
           </ul>
         </div>
       </nav>
-      <p>Copyright &#169; 2023 Gobi Chandran. All Rights Reserved.</p>
+    </header>
+
+    <main class="comic-page">
+      <section id="profile" class="comic-panel hero-panel">
+        <div class="panel-corner-tag tag-top-left">VOL. 01 &bull; WEB EDITION</div>
+        <div class="panel-corner-tag tag-top-right">BCA GRAD</div>
+
+        <div class="hero-visual">
+          <div class="hero-ring" aria-hidden="true"></div>
+          <div class="section__pic-container hero-portrait-frame" data-sfx="POW!">
+            <img
+              src="./assets/profile-pic.png"
+              alt="Perumal Chandran portrait"
+              class="profile-pic"
+            />
+          </div>
+          <div class="sfx-burst hero-burst" data-sfx="ZAP!" role="button" tabindex="0" aria-label="Comic starburst effect">
+            <span>HI!</span>
+          </div>
+        </div>
+
+        <div class="section__text hero-copy">
+          <div class="speech-bubble">
+            <p class="section__text__p1">Hello, I'm</p>
+          </div>
+          <h1 class="title hero-title" data-text="Perumal">Perumal</h1>
+          <div class="role-banner">
+            <p class="section__text__p2">Frontend Developer</p>
+          </div>
+          <div class="btn-container">
+            <button
+              type="button"
+              id="download-cv-btn"
+              class="btn btn-color-1"
+              data-sfx="WHOOSH!"
+              onclick="window.open('./assets/RESUME.pdf')"
+            >
+              Download CV
+            </button>
+            <button
+              type="button"
+              id="contact-info-btn"
+              class="btn btn-color-2"
+              data-sfx="BAM!"
+              onclick="location.href='./#contact'"
+            >
+              Contact Info
+            </button>
+          </div>
+          <div id="socials-container">
+            <a
+              href="https://www.instagram.com/_itz.me_gobi?igsh=NGVmYXl4MXpnaGlo"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-card"
+              aria-label="Visit Instagram profile"
+            >
+              <img
+                src="./assets/insta.gif"
+                alt="Instagram icon"
+                class="icon"
+              />
+              <span>Instagram</span>
+            </a>
+            <a
+              href="https://github.com/darkshadowhunter"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-card"
+              aria-label="Visit GitHub profile"
+            >
+              <img
+                src="./assets/github.png"
+                alt="GitHub icon"
+                class="icon"
+              />
+              <span>GitHub</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="comic-panel about-panel reveal">
+        <div class="chapter-header">
+          <span class="caption-box">Chapter 01 &bull; Get To Know More</span>
+          <h2 class="title section-title">About Me</h2>
+        </div>
+
+        <div class="section-container about-grid">
+          <div class="about-art-wrapper">
+            <span class="art-stamp">Origin Story</span>
+            <div class="section__pic-container about-pic-frame" data-sfx="INK!">
+              <img
+                src="./assets/about-pic.png"
+                alt="Black and white artistic portrait of Perumal"
+                class="about-pic"
+              />
+            </div>
+          </div>
+
+          <div class="about-details-container">
+            <div class="about-containers">
+              <div class="details-container stat-card stat-cyan">
+                <div class="stat-icon-box">
+                  <img
+                    src="./assets/experience.png"
+                    alt="Experience icon"
+                    class="icon"
+                  />
+                </div>
+                <h3>Experience</h3>
+                <p>Fresher<br />Frontend Development</p>
+              </div>
+              <div class="details-container stat-card stat-yellow">
+                <div class="stat-icon-box">
+                  <img
+                    src="./assets/education.png"
+                    alt="Education icon"
+                    class="icon"
+                  />
+                </div>
+                <h3>Education</h3>
+                <p>BCA<br />Bachelor of Computer Applications</p>
+              </div>
+            </div>
+
+            <div class="text-container narration-box">
+              <p>
+                Motivated and dedicated IT graduate with a solid academic background and a passion for technology. Possessing strong problem-solving skills and a keen eye for detail, I am eager to embark on my professional journey in the IT industry. I am committed to contributing effectively to projects while continuously learning and adapting to new technologies. A proactive team player with excellent communication skills, I am ready to leverage my knowledge and enthusiasm to make valuable contributions to the success of any IT team or organization.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <a
+          href="#experience"
+          class="arrow-link"
+          aria-label="Scroll to Skills section"
+        >
+          <img src="assets/arrow.png" alt="Arrow icon" class="icon arrow" />
+        </a>
+      </section>
+
+      <section id="experience" class="comic-panel skills-panel reveal">
+        <div class="chapter-header">
+          <span class="caption-box caption-cyan">Chapter 02 &bull; Explore My</span>
+          <h2 class="title section-title">Skills</h2>
+        </div>
+
+        <div class="experience-details-container">
+          <div class="about-containers skills-grid">
+            <div class="details-container skill-panel skill-panel-red">
+              <h3 class="experience-sub-title ribbon-red">Frontend Development</h3>
+              <div class="article-container">
+                <article class="skill-card" style="--level: 88%">
+                  <div class="skill-top">
+                    <img
+                      src="./assets/checkmark.png"
+                      alt="Skill checkmark"
+                      class="icon"
+                    />
+                    <div>
+                      <h4>HTML</h4>
+                      <span class="skill-badge badge-gold">Experienced</span>
+                    </div>
+                  </div>
+                  <div class="power-bar" aria-hidden="true">
+                    <span class="power-fill"></span>
+                  </div>
+                </article>
+
+                <article class="skill-card" style="--level: 85%">
+                  <div class="skill-top">
+                    <img
+                      src="./assets/checkmark.png"
+                      alt="Skill checkmark"
+                      class="icon"
+                    />
+                    <div>
+                      <h4>CSS</h4>
+                      <span class="skill-badge badge-gold">Experienced</span>
+                    </div>
+                  </div>
+                  <div class="power-bar" aria-hidden="true">
+                    <span class="power-fill"></span>
+                  </div>
+                </article>
+
+                <article class="skill-card" style="--level: 45%">
+                  <div class="skill-top">
+                    <img
+                      src="./assets/checkmark.png"
+                      alt="Skill checkmark"
+                      class="icon"
+                    />
+                    <div>
+                      <h4>JavaScript</h4>
+                      <span class="skill-badge badge-sky">Basic</span>
+                    </div>
+                  </div>
+                  <div class="power-bar" aria-hidden="true">
+                    <span class="power-fill"></span>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div class="details-container skill-panel skill-panel-blue">
+              <h3 class="experience-sub-title ribbon-blue">Backend Development</h3>
+              <div class="article-container">
+                <article class="skill-card" style="--level: 68%">
+                  <div class="skill-top">
+                    <img
+                      src="./assets/checkmark.png"
+                      alt="Skill checkmark"
+                      class="icon"
+                    />
+                    <div>
+                      <h4>Python</h4>
+                      <span class="skill-badge badge-red">Intermediate</span>
+                    </div>
+                  </div>
+                  <div class="power-bar" aria-hidden="true">
+                    <span class="power-fill"></span>
+                  </div>
+                </article>
+
+                <article class="skill-card" style="--level: 65%">
+                  <div class="skill-top">
+                    <img
+                      src="./assets/checkmark.png"
+                      alt="Skill checkmark"
+                      class="icon"
+                    />
+                    <div>
+                      <h4>Git</h4>
+                      <span class="skill-badge badge-red">Intermediate</span>
+                    </div>
+                  </div>
+                  <div class="power-bar" aria-hidden="true">
+                    <span class="power-fill"></span>
+                  </div>
+                </article>
+              </div>
+              <p class="panel-foot-note">Always leveling up &bull; More powers incoming!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!--
+      <section id="projects" class="comic-panel projects-panel reveal">
+        <div class="chapter-header">
+          <span class="caption-box">Browse My Recent</span>
+          <h2 class="title section-title">Projects</h2>
+        </div>
+        <div class="experience-details-container">
+          <div class="about-containers">
+            <div class="details-container color-container">
+              <div class="article-container">
+                <img
+                  src="./assets/project-1.png"
+                  alt="Project 1"
+                  class="project-img"
+                />
+              </div>
+              <h3 class="experience-sub-title project-title">Project One</h3>
+              <div class="btn-container">
+                <button
+                  class="btn btn-color-2 project-btn"
+                  onclick="location.href='https://github.com/'"
+                >
+                  Github
+                </button>
+                <button
+                  class="btn btn-color-2 project-btn"
+                  onclick="location.href='https://github.com/'"
+                >
+                  Live Demo
+                </button>
+              </div>
+            </div>
+            <div class="details-container color-container">
+              <div class="article-container">
+                <img
+                  src="./assets/project-2.png"
+                  alt="Project 2"
+                  class="project-img"
+                />
+              </div>
+              <h3 class="experience-sub-title project-title">Project Two</h3>
+              <div class="btn-container">
+                <button
+                  class="btn btn-color-2 project-btn"
+                  onclick="location.href='https://github.com/'"
+                >
+                  Github
+                </button>
+                <button
+                  class="btn btn-color-2 project-btn"
+                  onclick="location.href='https://github.com/'"
+                >
+                  Live Demo
+                </button>
+              </div>
+            </div>
+            <div class="details-container color-container">
+              <div class="article-container">
+                <img
+                  src="./assets/project-3.png"
+                  alt="Project 3"
+                  class="project-img"
+                />
+              </div>
+              <h3 class="experience-sub-title project-title">Project Three</h3>
+              <div class="btn-container">
+                <button
+                  class="btn btn-color-2 project-btn"
+                  onclick="location.href='https://github.com/'"
+                >
+                  Github
+                </button>
+                <button
+                  class="btn btn-color-2 project-btn"
+                  onclick="location.href='https://github.com/'"
+                >
+                  Live Demo
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      -->
+
+      <section id="contact" class="comic-panel contact-panel reveal">
+        <div class="sfx-burst contact-burst" aria-hidden="true">
+          <span>PING!</span>
+        </div>
+        <div class="chapter-header">
+          <span class="caption-box caption-red">Final Panel &bull; Get in Touch</span>
+          <h2 class="title section-title">Contact Me</h2>
+        </div>
+
+        <p class="contact-lead">
+          Got a cool project, team role, or idea? Send a signal!
+        </p>
+
+        <div class="contact-info-upper-container">
+          <a
+            href="mailto:gobichandran055@gmail.com"
+            class="contact-info-container contact-card"
+            data-sfx="SEND!"
+          >
+            <img
+              src="./assets/email.png"
+              alt="Email icon"
+              class="icon contact-icon email-icon"
+            />
+            <span>gobichandran055@gmail.com</span>
+          </a>
+
+          <a
+            href="https://www.instagram.com/_itz.me_gobi?igsh=NGVmYXl4MXpnaGlo"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-info-container contact-card contact-card-alt"
+            data-sfx="YO!"
+          >
+            <img
+              src="./assets/insta.gif"
+              alt="Instagram icon"
+              class="icon contact-icon"
+            />
+            <span>Instagram</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="comic-footer">
+      <div class="footer-inner">
+        <span class="to-be-continued">To Be Continued...</span>
+        <nav aria-label="Footer navigation">
+          <ul class="nav-links footer-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Skills</a></li>
+            <!-- <li><a href="#projects">Projects</a></li> -->
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <p class="copyright">
+          Copyright &#169; 2023 Gobi Chandran. All Rights Reserved.
+        </p>
+      </div>
     </footer>
+
     <script src="script.js"></script>
   </body>
 </html>
